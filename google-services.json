@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "122195081241",
+    "project_id": "finding-da936",
+    "storage_bucket": "finding-da936.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:122195081241:android:cc847f2f0bb753331dd288",
+        "android_client_info": {
+          "package_name": "com.finding.social"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDbpPgDf78yzr_SU8iZfjV5DAGSW2aTsaI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
