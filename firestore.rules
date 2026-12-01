@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+
+    match /users/{userId} {
+      allow read: if signedIn() && (request.auth.uid == userId ||
+        resource.data.isPrivate == false);
+      allow create, update: if signedIn() && request.auth.uid == userId;
+      allow delete: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /posts/{postId} {
+      allow create: if signedIn() &&
+        request.resource.data.authorId == request.auth.uid;
+      allow read: if signedIn() &&
+        (resource.data.visibility == 'public' ||
+         resource.data.authorId == request.auth.uid);
+      allow update, delete: if signedIn() &&
+        resource.data.authorId == request.auth.uid;
+    }
+
+    match /reports/{reportId} {
+      allow create: if signedIn() &&
+        request.resource.data.reporterId == request.auth.uid;
+      allow read, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
